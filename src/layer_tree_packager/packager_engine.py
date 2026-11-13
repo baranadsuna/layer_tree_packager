@@ -14,29 +14,20 @@ import os
 import re
 import sqlite3
 import unicodedata
-from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional
 
 from qgis.core import (
     Qgis,
-    QgsApplication,
     QgsCoordinateReferenceSystem,
     QgsCoordinateTransform,
     QgsCoordinateTransformContext,
-    QgsLayerDefinition,
-    QgsLayerTree,
     QgsLayerTreeGroup,
-    QgsLayerTreeLayer,
-    QgsLayerTreeNode,
-    QgsMapLayer,
     QgsMessageLog,
     QgsProject,
     QgsVectorFileWriter,
     QgsVectorLayer,
-    QgsWkbTypes,
 )
-from qgis.PyQt.QtCore import QByteArray, QVariant
 from qgis.PyQt.QtXml import QDomDocument
 
 PLUGIN_TAG = "HierarchicalLayerPackager"

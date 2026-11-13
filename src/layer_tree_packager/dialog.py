@@ -19,21 +19,18 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from qgis.core import (
-    Qgis,
     QgsApplication,
-    QgsCoordinateReferenceSystem,
     QgsLayerTreeGroup,
     QgsLayerTreeLayer,
     QgsLayerTreeNode,
-    QgsMapLayer,
     QgsProject,
     QgsSettings,
     QgsVectorLayer,
     QgsWkbTypes,
 )
 from qgis.gui import QgisInterface
-from qgis.PyQt import QtCore, QtGui, QtWidgets
-from qgis.PyQt.QtCore import Qt, QSize
+from qgis.PyQt import QtGui, QtWidgets
+from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QColor, QFont, QIcon, QPixmap
 from qgis.PyQt.QtWidgets import (
     QAbstractItemView,
@@ -44,7 +41,6 @@ from qgis.PyQt.QtWidgets import (
     QFrame,
     QGroupBox,
     QHBoxLayout,
-    QHeaderView,
     QLabel,
     QLineEdit,
     QMessageBox,
@@ -57,7 +53,7 @@ from qgis.PyQt.QtWidgets import (
 )
 
 from .i18n import DEFAULT_LANG, LANGUAGES, get_text
-from .packager_engine import PLUGIN_TAG, PackagerEngine
+from .packager_engine import PackagerEngine
 
 
 class HierarchicalPackagerDialog(QDialog):
@@ -894,7 +890,7 @@ class HierarchicalPackagerDialog(QDialog):
             box.setText(success_msg)
             box.setIcon(QMessageBox.Icon.Information)
             btn_folder = box.addButton(self.t("btn_open_folder"), QMessageBox.ButtonRole.ActionRole)
-            btn_ok = box.addButton(QMessageBox.StandardButton.Ok)
+            box.addButton(QMessageBox.StandardButton.Ok)
 
             box.exec()
             if box.clickedButton() == btn_folder:
