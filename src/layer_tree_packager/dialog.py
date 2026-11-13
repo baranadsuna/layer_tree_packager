@@ -30,8 +30,8 @@ from qgis.core import (
 )
 from qgis.gui import QgisInterface
 from qgis.PyQt import QtGui, QtWidgets
-from qgis.PyQt.QtCore import Qt
-from qgis.PyQt.QtGui import QColor, QFont, QIcon, QPixmap
+from qgis.PyQt.QtCore import Qt, QUrl
+from qgis.PyQt.QtGui import QColor, QDesktopServices, QFont, QIcon, QPixmap
 from qgis.PyQt.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -113,7 +113,7 @@ class HierarchicalPackagerDialog(QDialog):
         self.logo_lbl = QLabel()
         self.logo_lbl.setFixedSize(58, 58)
         self.logo_lbl.setStyleSheet("background: transparent;")
-        
+
         icon_path = os.path.join(os.path.dirname(__file__), "icon.png")
         if os.path.exists(icon_path):
             pix = QPixmap(icon_path).scaled(58, 58, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
@@ -896,7 +896,7 @@ class HierarchicalPackagerDialog(QDialog):
             if box.clickedButton() == btn_folder:
                 folder = os.path.dirname(os.path.abspath(target_path))
                 if os.path.exists(folder):
-                    os.startfile(folder)
+                    QDesktopServices.openUrl(QUrl.fromLocalFile(folder))
 
             if self.iface and hasattr(self.iface, "messageBar"):
                 self.iface.messageBar().pushSuccess(

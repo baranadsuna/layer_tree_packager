@@ -264,7 +264,7 @@ class PackagerEngine:
 
             cur.execute(
                 """
-                INSERT INTO layer_styles 
+                INSERT INTO layer_styles
                 (f_table_name, f_geometry_column, styleName, styleQML, useAsDefault, description)
                 VALUES (?, ?, ?, ?, 1, ?);
                 """,
@@ -431,8 +431,12 @@ class PackagerEngine:
                     # Attempt to load style from GeoPackage database
                     try:
                         lyr.loadNamedStyle(uri)
-                    except Exception:
-                        pass
+                    except Exception as err:
+                        QgsMessageLog.logMessage(
+                            f"Note loading named style for {tbl_name}: {err}",
+                            PLUGIN_TAG,
+                            Qgis.MessageLevel.Info,
+                        )
 
                 # Restore opacity and blend mode
                 if "opacity" in node_dict:

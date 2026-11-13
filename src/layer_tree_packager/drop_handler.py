@@ -41,7 +41,7 @@ class HierarchicalPackageDropHandler(QgsCustomDropHandler):
 
     def handleFileDrop(self, file_path: str) -> bool:
         """Handles dropped file on QGIS canvas or layer tree.
-        
+
         Returns True if the file was handled as a hierarchical package,
         or False to let default QGIS handlers process it.
         """
