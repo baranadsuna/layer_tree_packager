@@ -1,0 +1,30 @@
+[general]
+name=Hierarchical Layer Packager
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.99
+supportsQt6=True
+version=1.1.0
+author=Baran Adsuna
+email=baranadsunaa@gmail.com
+about=The ultimate QGIS Layer Tree, Group Hierarchy, and Style preservation suite with dynamic 6-language internationalization. Solves the long-standing limitation of standard GeoPackage packaging where group hierarchies and layer display orders are lost upon re-importing into QGIS. Hierarchical Layer Packager provides an intuitive visual manager with modern aesthetic iconography to re-order, group, and select layers, export them into a single GeoPackage (.gpkg) with embedded QML styles, and automatically restore the entire nested group structure, layer order, and visual symbology when dragged and dropped into any new or existing QGIS project. Supports the top 5 global QGIS user countries (United States/UK, Germany, France, Spain, Brazil) plus Turkish natively.
+description=Saves and packages multi-layer GIS projects into single GeoPackages with 100 percent layer tree group hierarchy, custom order, QML styles, drag-and-drop auto-reconstruction, and 6-language support (EN, TR, DE, FR, ES, PT).
+tracker=https://github.com/baranadsuna/layer_tree_packager/issues
+repository=https://github.com/baranadsuna/layer_tree_packager
+category=Vector
+tags=geopackage, gpkg, layer tree, groups, packaging, layer styles, qml, drag and drop, hierarchy, cartography, workflow, urban planning, qt6, qgis4, multilingual, i18n
+icon=icon.png
+license=GPL-2.0-or-later
+experimental=False
+deprecated=False
+changelog=
+    1.1.0 - Dynamic Multilingual Localization & Aesthetic Logo:
+    - Added full native 6-language internationalization (English, Turkish, German, French, Spanish, Portuguese) covering the top 5 QGIS user countries globally.
+    - Added live runtime language switcher in the dialog header.
+    - Brand-new minimalist, high-aesthetic vector logo and iconography (icon.svg and icon.png) integrated directly into the header banner.
+    - Persistent language preference saved across QGIS sessions via QgsSettings.
+    1.0.0 - Initial production release:
+    - Interactive Layer Tree organizer with drag-and-drop reordering, nesting, and selective packaging.
+    - Deep GeoPackage (.gpkg) integration with automated QML symbology storage in layer_styles table.
+    - Embedded SQLite metadata schema (qgis_layer_tree_meta) preserving full hierarchy, expanded state, and visibility.
+    - Custom Drop Handler (QgsCustomDropHandler): drag-and-drop any packaged .gpkg directly into QGIS canvas to instantly reconstruct the exact layer tree and styles.
+    - Mandatory EPSG:5253 (TUREF / TM30) CRS enforcement with project/layer CRS retention options.

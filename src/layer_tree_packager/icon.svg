@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- Background Gradient: Sleek Midnight Slate -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+
+    <!-- Layer 1: Vibrant Cyan -->
+    <linearGradient id="lTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <!-- Layer 2: Electric Indigo -->
+    <linearGradient id="lMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+
+    <!-- Layer 3: Emerald Spatial Base -->
+    <linearGradient id="lBot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <!-- Soft Ambient Glow Filter -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Sleek Squircle Container -->
+  <rect x="16" y="16" width="224" height="224" rx="56" ry="56" fill="url(#bg)" filter="url(#softGlow)"/>
+  <rect x="17.5" y="17.5" width="221" height="221" rx="54.5" ry="54.5" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.35"/>
+
+  <!-- Minimalist Tree Hierarchy Spine (Left) -->
+  <path d="M 52 74 L 52 182" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Branch 1 (Top) -->
+  <path d="M 52 82 Q 68 82 78 82" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="52" cy="82" r="5" fill="#38bdf8"/>
+  <circle cx="78" cy="82" r="3.5" fill="#ffffff"/>
+
+  <!-- Branch 2 (Middle) -->
+  <path d="M 52 128 Q 68 128 78 128" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="52" cy="128" r="5" fill="#818cf8"/>
+  <circle cx="78" cy="128" r="3.5" fill="#ffffff"/>
+
+  <!-- Branch 3 (Bottom) -->
+  <path d="M 52 174 Q 68 174 78 174" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="52" cy="174" r="5" fill="#34d399"/>
+  <circle cx="78" cy="174" r="3.5" fill="#ffffff"/>
+
+  <!-- Stacked Isometric GIS Layer Slices (Right) -->
+  <!-- Layer 3 (Bottom) -->
+  <g transform="translate(96, 142)">
+    <polygon points="56,0 112,28 56,56 0,28" fill="url(#lBot)" opacity="0.95"/>
+    <polygon points="56,0 112,28 56,56 0,28" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Layer 2 (Middle) -->
+  <g transform="translate(96, 100)">
+    <polygon points="56,0 112,28 56,56 0,28" fill="url(#lMid)" opacity="0.95"/>
+    <polygon points="56,0 112,28 56,56 0,28" fill="none" stroke="#a5b4fc" stroke-width="1.5" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Layer 1 (Top) -->
+  <g transform="translate(96, 58)">
+    <polygon points="56,0 112,28 56,56 0,28" fill="url(#lTop)" opacity="0.98"/>
+    <polygon points="56,0 112,28 56,56 0,28" fill="none" stroke="#e0f2fe" stroke-width="1.8"/>
+    <!-- Minimalist polygon contour inside top layer -->
+    <polygon points="36,22 56,12 76,22 56,32" fill="#ffffff" opacity="0.3"/>
+  </g>
+
+  <!-- Package Seal Indicator (Floating Dot Badge) -->
+  <circle cx="196" cy="60" r="10" fill="#f59e0b" filter="url(#softGlow)"/>
+  <circle cx="196" cy="60" r="4.5" fill="#ffffff"/>
+</svg>

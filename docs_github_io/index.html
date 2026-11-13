@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hierarchical Layer Packager (v1.0.0) — Academic Methodology &amp; GUI Guide</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.75rem 1.5rem;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .badge {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      padding: 0.3rem 0.7rem; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .badge-accent { color: var(--accent); border-color: var(--accent); }
+    .badge-emerald { color: var(--emerald); border-color: var(--emerald); }
+    .badge-amber { color: var(--amber); border-color: var(--amber); }
+    h1 { margin: 0 0 0.5rem; font-size: 2.1rem; }
+    h2 {
+      margin-top: 2.25rem; padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border); color: #f1f5f9;
+    }
+    h3 { color: var(--accent); margin-top: 1.25rem; }
+    main { padding: 2rem 1.5rem 4rem; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.35rem; margin: 1rem 0;
+    }
+    .math-block {
+      background: rgba(15, 23, 42, 0.8); border-left: 4px solid var(--accent);
+      padding: 1rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0;
+    }
+    .screenshot-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 1.25rem; margin-top: 1rem;
+    }
+    figure {
+      margin: 0; background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    figure img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+    figcaption {
+      padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--muted);
+      background: rgba(15, 23, 42, 0.5);
+    }
+    code, pre { font-family: 'Consolas', 'Courier New', monospace; }
+    pre {
+      background: rgba(15, 23, 42, 0.9); padding: 1rem; border-radius: 6px;
+      overflow-x: auto; border: 1px solid var(--border); color: #38bdf8;
+    }
+    table {
+      width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left;
+    }
+    th { background: rgba(15, 23, 42, 0.75); color: var(--accent); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge badge-accent">QGIS 3.22 – 4.99 Compatible</span>
+      <span class="badge badge-emerald">Qt5 &amp; Qt6 Scoped Enums</span>
+      <span class="badge badge-amber">Standard CRS: EPSG:5253</span>
+      <span class="badge">OGC GeoPackage Standard</span>
+    </div>
+    <h1>Hierarchical Layer Packager</h1>
+    <p style="margin: 0; color: #cbd5e1; max-width: 820px;">
+      Zero-loss Layer Tree hierarchy, custom ordering, and QML symbology preservation engine for QGIS.
+      Solves the flat-dumping limitation of standard GeoPackages with an interactive organizer and automated drag-and-drop reconstruction.
+    </p>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #94a3b8;">
+      Author: <strong>Baran Adsuna</strong> (Dokuz Eylül University, Department of Urban and Regional Planning)
+    </p>
+  </div>
+</header>
+
+<main class="container">
+
+  <h2>1. Problem Statement &amp; Theoretical Framework</h2>
+  <div class="panel">
+    <p>
+      In spatial planning and GIS studio production, projects frequently consist of deeply nested multi-tier thematic layers
+      (e.g., active fault corridors, river buffers, urban parcel building footprints, and master plan sub-zoning tiers such as
+      <em>1 — YENİ NİP PLAN ONAMA &rarr; nip &rarr; imar_adasi</em>).
+    </p>
+    <p>
+      While standard packaging tools (such as <code>native:package</code>) successfully bundle vector tables into an SQLite-based
+      GeoPackage (<code>.gpkg</code>), they discard all relational layer hierarchy upon export. When dragged into a fresh QGIS workspace,
+      the layers are flattened to the root legend, requiring repetitive manual folder creation, dragging, and sorting.
+    </p>
+    <p>
+      <strong>Hierarchical Layer Packager</strong> solves this by serializing the complete directed tree $T = (V, E)$
+      of the QGIS legend into an embedded SQLite metadata schema $\mathcal{M}$ and linking each node to its respective table in the
+      GeoPackage, coupled with an active <code>QgsCustomDropHandler</code> event listener.
+    </p>
+  </div>
+
+  <h2>2. Mathematical Formulation of Layer Tree Serialization</h2>
+  <div class="panel">
+    <p>Let the QGIS Layer Tree root be represented as a rooted ordered tree:</p>
+    <div class="math-block">
+      $$T = (V, E, r, \prec)$$
+    </div>
+    <p>Where:</p>
+    <ul>
+      <li>$V = V_{group} \cup V_{layer}$ represents the disjoint union of group nodes and layer nodes.</li>
+      <li>$r \in V_{group}$ is the invisible root container.</li>
+      <li>$E \subset V \times V$ defines parent-child containment edges.</li>
+      <li>$\prec$ denotes the total ordering relation among child nodes sharing a common parent $\text{parent}(u) = \text{parent}(v)$.</li>
+    </ul>
+
+    <p>Each layer leaf $u \in V_{layer}$ is mapped to its topological dataset and visual symbology specification:</p>
+    <div class="math-block">
+      $$\Phi(u) = \langle \tau(u), \mathcal{G}(u), \mathcal{S}_{QML}(u), \alpha(u), \omega(u) \rangle$$
+    </div>
+    <p>Where:</p>
+    <ul>
+      <li>$\tau(u)$: GeoPackage sanitized table identifier.</li>
+      <li>$\mathcal{G}(u)$: Projected vector geometry defined under CRS $\text{EPSG:5253}$ (TUREF / TM30).</li>
+      <li>$\mathcal{S}_{QML}(u)$: Serialized QGIS XML / QML style document stored in <code>layer_styles</code>.</li>
+      <li>$\alpha(u) \in [0.0, 1.0]$: Layer opacity and blend mode.</li>
+      <li>$\omega(u) \in \{0, 1\}$: Checked visibility state.</li>
+    </ul>
+  </div>
+
+  <h2>3. Real PyQGIS GUI Screenshots (Multilingual & Aesthetic Logo)</h2>
+  <div class="screenshot-grid">
+    <figure>
+      <img src="assets/hierarchical_packager_en_gui.png" alt="Hierarchical Layer Packager Dialog Screenshot (English)" />
+      <figcaption>
+        <strong>Figure 1 (English):</strong> Real PyQGIS offscreen capture of <em>Hierarchical Layer Packager</em> displaying
+        the live hierarchical layer tree, aesthetic vector logo, packaging options, and EPSG:5253 CRS enforcement.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="assets/hierarchical_packager_tr_gui.png" alt="Hierarchical Layer Packager Dialog Screenshot (Türkçe)" />
+      <figcaption>
+        <strong>Şekil 2 (Türkçe):</strong> <em>Hiyerarşik Katman Paketleyici</em> Türkçe arayüzü; canlı grup hiyerarşisi,
+        yeni minimalist estetik logo, EPSG:5253 standardı ve anında dil değiştirici.
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2>4. QGIS Global Adoption & 6-Language Internationalization</h2>
+  <div class="panel">
+    <p>
+      According to the official QGIS Metabase Analytics dashboard (<code>analytics.qgis.org</code> / <code>feed.qgis.org</code>),
+      the top global QGIS user bases are concentrated across the following countries. Hierarchical Layer Packager provides
+      complete native runtime translations across all of them plus Turkish:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Language</th>
+          <th>Native Name</th>
+          <th>Flag</th>
+          <th>Global QGIS Adoption Context</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>English (<code>en</code>)</td>
+          <td>English</td>
+          <td>🇺🇸 / 🇬🇧</td>
+          <td>United States, United Kingdom, and Global Default (#1 Worldwide)</td>
+        </tr>
+        <tr>
+          <td>Turkish (<code>tr</code>)</td>
+          <td>Türkçe</td>
+          <td>🇹🇷</td>
+          <td>Turkey (Urban & Regional Planning studio and municipal workflows)</td>
+        </tr>
+        <tr>
+          <td>German (<code>de</code>)</td>
+          <td>Deutsch</td>
+          <td>🇩🇪</td>
+          <td>Germany (#2 Global QGIS user base & OSGeo Europe hub)</td>
+        </tr>
+        <tr>
+          <td>French (<code>fr</code>)</td>
+          <td>Français</td>
+          <td>🇫🇷</td>
+          <td>France (#3 Global QGIS user base & public sector GIS adoption)</td>
+        </tr>
+        <tr>
+          <td>Spanish (<code>es</code>)</td>
+          <td>Español</td>
+          <td>🇪🇸</td>
+          <td>Spain &amp; Latin America (#4 Global QGIS adoption)</td>
+        </tr>
+        <tr>
+          <td>Portuguese (<code>pt</code>)</td>
+          <td>Português</td>
+          <td>🇧🇷</td>
+          <td>Brazil (#5 Global QGIS adoption & Latin America GIS hub)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Automated Drag-and-Drop Workflow</h2>
+  <div class="panel">
+    <h3>Export Workflow:</h3>
+    <ol>
+      <li>Click the <strong>Hierarchical Layer Packager</strong> icon on the Vector toolbar.</li>
+      <li>Inspect the live Layer Tree. Reorder layers using <strong>▲ Up</strong> / <strong>▼ Down</strong> or internal drag-and-drop.</li>
+      <li>Create new custom groups or uncheck layers you wish to exclude.</li>
+      <li>Specify the destination GeoPackage (defaults to Desktop or active project folder).</li>
+      <li>Click <strong>⚡ Package to GeoPackage</strong>. The plugin writes vector data, saves styles to <code>layer_styles</code>, embeds the project, and stores <code>qgis_layer_tree_meta</code>.</li>
+    </ol>
+
+    <h3>Instant Restoration Workflow:</h3>
+    <ol>
+      <li>Open a new blank QGIS window or any existing planning project.</li>
+      <li>Drag the exported <code>.gpkg</code> file from Windows Explorer or your Desktop directly into the QGIS map canvas.</li>
+      <li><strong>Presto!</strong> The registered <code>QgsCustomDropHandler</code> catches the file drop, reconstructs the exact group hierarchy, applies styles, and arranges layers in the exact order within seconds!</li>
+    </ol>
+  </div>
+
+  <h2>5. Verified Academic Literature &amp; Standards</h2>
+  <div class="panel">
+    <table>
+      <thead>
+        <tr>
+          <th>Citation</th>
+          <th>Verified DOI</th>
+          <th>Domain &amp; Relevancy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lan, T., &amp; Longley, P. (2019). Geo-Referencing and Mapping 1901 Census Addresses for England and Wales. <em>ISPRS IJGI</em>.</td>
+          <td><a href="https://doi.org/10.3390/ijgi8080320" target="_blank">10.3390/ijgi8080320</a></td>
+          <td>Spatial database structures and open geospatial data dissemination.</td>
+        </tr>
+        <tr>
+          <td>Wang, Y., Li, S., Zhang, X., Jiang, D., &amp; Hao, M. (2020). Site Selection of Digital Signage in Beijing. <em>ISPRS IJGI</em>.</td>
+          <td><a href="https://doi.org/10.3390/ijgi9040217" target="_blank">10.3390/ijgi9040217</a></td>
+          <td>Multi-criteria spatial layer synthesis and attribute organization.</td>
+        </tr>
+        <tr>
+          <td>Yıldırım, A. A., Watson, D., Tarboton, D., &amp; Wallace, R. M. (2015). A virtual tile approach to raster calculations. <em>Computers &amp; Geosciences</em>.</td>
+          <td><a href="https://doi.org/10.1016/j.cageo.2015.05.014" target="_blank">10.1016/j.cageo.2015.05.014</a></td>
+          <td>High-performance spatial data processing and shared memory architectures.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+</body>
+</html>
